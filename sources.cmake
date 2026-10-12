@@ -159,6 +159,8 @@ s_mp_rand_platform.c
 s_mp_rand_source.c
 s_mp_set_bit.c
 s_mp_sprint.c
+s_mp_sprint_mp_digit.c
+s_mp_sprint_mp_word.c
 s_mp_sqr.c
 s_mp_sqr_comba.c
 s_mp_sqr_karatsuba.c

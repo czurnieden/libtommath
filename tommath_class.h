@@ -168,6 +168,8 @@
 #   define S_MP_RAND_SOURCE_C
 #   define S_MP_SET_BIT_C
 #   define S_MP_SPRINT_C
+#   define S_MP_SPRINT_MP_DIGIT_C
+#   define S_MP_SPRINT_MP_WORD_C
 #   define S_MP_SQR_C
 #   define S_MP_SQR_COMBA_C
 #   define S_MP_SQR_KARATSUBA_C
@@ -1286,6 +1288,12 @@
 #if defined(S_MP_SPRINT_C)
 #   define MP_RADIX_SIZE_C
 #   define MP_TO_RADIX_C
+#endif
+
+#if defined(S_MP_SPRINT_MP_DIGIT_C)
+#endif
+
+#if defined(S_MP_SPRINT_MP_WORD_C)
 #endif
 
 #if defined(S_MP_SQR_C)
