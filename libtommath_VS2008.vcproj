@@ -941,6 +941,14 @@
 			>
 		</File>
 		<File
+			RelativePath="s_mp_sprint_mp_digit.c"
+			>
+		</File>
+		<File
+			RelativePath="s_mp_sprint_mp_word.c"
+			>
+		</File>
+		<File
 			RelativePath="s_mp_sqr.c"
 			>
 		</File>
