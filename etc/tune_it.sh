@@ -38,9 +38,21 @@ RNUM=0
 # test are running if you do not have enough memory to avoid page faults.   #
 #############################################################################
 
+<<<<<<< HEAD
 if [ $RUNNING_VALGRIND_TESTS -eq 0 ];then
+||||||| parent of 09996f43 (Addition of 2,3,5 mixed radix NTT)
+=======
+# TODO: Because of NTT the defaults of LIMIT is down from 100, RLOOPS down from 10
+#       and LAG is up from 3
+>>>>>>> 09996f43 (Addition of 2,3,5 mixed radix NTT)
 # Number of rounds overall.
+<<<<<<< HEAD
 LIMIT=200
+||||||| parent of 09996f43 (Addition of 2,3,5 mixed radix NTT)
+LIMIT=100
+=======
+LIMIT=10
+>>>>>>> 09996f43 (Addition of 2,3,5 mixed radix NTT)
 # Number of loops for each input.
 RLOOPS=3
 # Offset ( > 0 ) . Runs tests with asymmetric input of the form 1:OFFSET
@@ -51,7 +63,13 @@ OFFSET=1
 # Number ( >= 3 ) of positive results (TC-is-faster) accumulated until it is accepted.
 # Due to the algorithm used to compute the median in this Posix compliant shell script
 # the value needs to be 3 (three), not less, to keep the variation small.
+<<<<<<< HEAD
 LAG=1
+||||||| parent of 09996f43 (Addition of 2,3,5 mixed radix NTT)
+LAG=3
+=======
+LAG=100
+>>>>>>> 09996f43 (Addition of 2,3,5 mixed radix NTT)
 # Keep the temporary file $FILE_NAME. Set to 0 (zero) to remove it at the end.
 # The file is in a format fit to feed into R directly. If you do it and find the median
 # of this program to be off by more than a couple: please contact the authors and report
@@ -69,7 +87,13 @@ fi
 echo "You might like to watch the numbers go up to $LIMIT but it will take a long time!"
 
 # Might not have sufficient rights or disc full.
+<<<<<<< HEAD
 echo "km ks tc3m tc3s tc4m tc4s tc5m tc5s tc6m tc6s tc7m tc7s " > $FILE_NAME || die "Writing header to $FILE_NAME" $?
+||||||| parent of 09996f43 (Addition of 2,3,5 mixed radix NTT)
+echo "km ks tc3m tc3s" > $FILE_NAME || die "Writing header to $FILE_NAME" $?
+=======
+echo "km ks tc3m tc3s nttm ntts" > $FILE_NAME || die "Writing header to $FILE_NAME" $?
+>>>>>>> 09996f43 (Addition of 2,3,5 mixed radix NTT)
 i=1
 
 while [ $i -le $LIMIT ]; do
@@ -126,6 +150,7 @@ echo "#define MP_DEFAULT_MUL_TOOM_CUTOFF      $TMP" >> $TOMMATH_CUTOFFS_H || die
 TMP=$(median $FILE_NAME 4 $i)
 echo "#define MP_DEFAULT_SQR_TOOM_CUTOFF      $TMP"
 echo "#define MP_DEFAULT_SQR_TOOM_CUTOFF      $TMP" >> $TOMMATH_CUTOFFS_H || die "(tc3s) Appending to $TOMMATH_CUTOFFS_H" $?
+<<<<<<< HEAD
 TMP=$(median $FILE_NAME 5 $i)
 echo "#define MP_DEFAULT_MUL_TOOM_4_CUTOFF    $TMP"
 echo "#define MP_DEFAULT_MUL_TOOM_4_CUTOFF    $TMP" >> $TOMMATH_CUTOFFS_H || die "(tc4m) Appending to $TOMMATH_CUTOFFS_H" $?
@@ -157,3 +182,22 @@ fi
 
 
 
+||||||| parent of 09996f43 (Addition of 2,3,5 mixed radix NTT)
+=======
+TMP=$(median $FILE_NAME 5 $i)
+echo "#define MP_DEFAULT_MUL_NTT_CUTOFF       $TMP"
+echo "#define MP_DEFAULT_MUL_NTT_CUTOFF       $TMP" >> $TOMMATH_CUTOFFS_H || die "(nttm) Appending to $TOMMATH_CUTOFFS_H" $?
+TMP=$(median $FILE_NAME 6 $i)
+echo "#define MP_DEFAULT_SQR_NTT_CUTOFF       $TMP"
+echo "#define MP_DEFAULT_SQR_NTT_CUTOFF       $TMP" >> $TOMMATH_CUTOFFS_H || die "(ntts) Appending to $TOMMATH_CUTOFFS_H" $?
+
+
+
+
+
+
+
+
+
+
+>>>>>>> 09996f43 (Addition of 2,3,5 mixed radix NTT)

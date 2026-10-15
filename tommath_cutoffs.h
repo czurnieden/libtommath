@@ -4,6 +4,7 @@
    Type "make tune" to optimize them for your machine but
    be aware that it will take some time.
  */
+
 #define MP_DEFAULT_MUL_KARATSUBA_CUTOFF 123
 #define MP_DEFAULT_SQR_KARATSUBA_CUTOFF 183
 #define MP_DEFAULT_MUL_TOOM_CUTOFF      201
@@ -16,3 +17,6 @@
 #define MP_DEFAULT_SQR_TOOM_6_CUTOFF    1746
 #define MP_DEFAULT_MUL_TOOM_7_CUTOFF    669
 #define MP_DEFAULT_SQR_TOOM_7_CUTOFF    1525
+#define MP_DEFAULT_MUL_NTT_CUTOFF       75000
+#define MP_DEFAULT_SQR_NTT_CUTOFF       100000
+

@@ -130,6 +130,8 @@ MP_SQR_TOOM_6_CUTOFF,
 MP_MUL_TOOM_6_CUTOFF,
 MP_SQR_TOOM_7_CUTOFF,
 MP_MUL_TOOM_7_CUTOFF;
+MP_MUL_NTT_CUTOFF,
+MP_SQR_NTT_CUTOFF;
 #endif
 
 /* define this to use lower memory usage routines (exptmods mostly) */
