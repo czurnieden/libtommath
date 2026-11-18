@@ -43,15 +43,15 @@ mp_reduce_2k_l.o mp_reduce_2k_setup.o mp_reduce_2k_setup_l.o mp_reduce_is_2k.o m
 mp_reduce_setup.o mp_root_n.o mp_rshd.o mp_sbin_size.o mp_set.o mp_set_double.o mp_set_i32.o mp_set_i64.o \
 mp_set_l.o mp_set_u32.o mp_set_u64.o mp_set_ul.o mp_shrink.o mp_signed_rsh.o mp_sqrmod.o mp_sqrt.o \
 mp_sqrtmod_prime.o mp_sub.o mp_sub_d.o mp_submod.o mp_to_radix.o mp_to_sbin.o mp_to_ubin.o mp_ubin_size.o \
-mp_unpack.o mp_warray_free.o mp_xor.o mp_zero.o s_mp_add.o s_mp_copy_digs.o s_mp_div_3.o \
-s_mp_div_recursive.o s_mp_div_school.o s_mp_div_small.o s_mp_exptmod.o s_mp_exptmod_fast.o s_mp_fp_log.o \
-s_mp_fp_log_d.o s_mp_get_bit.o s_mp_invmod.o s_mp_invmod_odd.o s_mp_log_2expt.o \
-s_mp_montgomery_reduce_comba.o s_mp_mul.o s_mp_mul_balance.o s_mp_mul_comba.o s_mp_mul_high.o \
-s_mp_mul_high_comba.o s_mp_mul_karatsuba.o s_mp_mul_ntt.o s_mp_mul_toom.o s_mp_mul_toom_4.o \
-s_mp_mul_toom_5.o s_mp_mul_toom_6.o s_mp_mul_toom_7.o s_mp_ntt_autoconvolve_single.o \
-s_mp_ntt_convolve_single.o s_mp_ntt_crt_assemble.o s_mp_ntt_crt_coeff.o s_mp_ntt_crt_init.o \
-s_mp_ntt_find_smooth_prime.o s_mp_ntt_from_mont.o s_mp_ntt_fwd2.o s_mp_ntt_fwd3.o s_mp_ntt_fwd5.o \
-s_mp_ntt_ilog2_ceil.o s_mp_ntt_inv2.o s_mp_ntt_inv3.o s_mp_ntt_inv5.o s_mp_ntt_invmod_d.o \
+mp_unpack.o mp_warray_free.o mp_xor.o mp_zero.o s_mp_add.o s_mp_compute_limb_checksum.o s_mp_copy_digs.o \
+s_mp_div_3.o s_mp_div_recursive.o s_mp_div_school.o s_mp_div_small.o s_mp_exptmod.o s_mp_exptmod_fast.o \
+s_mp_fp_log.o s_mp_fp_log_d.o s_mp_get_bit.o s_mp_invmod.o s_mp_invmod_odd.o s_mp_is_div_wrong.o \
+s_mp_is_mul_wrong.o s_mp_is_sqr_wrong.o s_mp_log_2expt.o s_mp_montgomery_reduce_comba.o s_mp_mul.o \
+s_mp_mul_balance.o s_mp_mul_comba.o s_mp_mul_high.o s_mp_mul_high_comba.o s_mp_mul_karatsuba.o \
+s_mp_mul_ntt.o s_mp_mul_toom.o s_mp_mul_toom_4.o s_mp_mul_toom_5.o s_mp_mul_toom_6.o s_mp_mul_toom_7.o \
+s_mp_ntt_autoconvolve_single.o s_mp_ntt_convolve_single.o s_mp_ntt_crt_assemble.o s_mp_ntt_crt_coeff.o \
+s_mp_ntt_crt_init.o s_mp_ntt_find_smooth_prime.o s_mp_ntt_from_mont.o s_mp_ntt_fwd2.o s_mp_ntt_fwd3.o \
+s_mp_ntt_fwd5.o s_mp_ntt_ilog2_ceil.o s_mp_ntt_inv2.o s_mp_ntt_inv3.o s_mp_ntt_inv5.o s_mp_ntt_invmod_d.o \
 s_mp_ntt_mont_add.o s_mp_ntt_mont_init.o s_mp_ntt_mont_mul.o s_mp_ntt_mont_pow.o s_mp_ntt_mont_redc.o \
 s_mp_ntt_mont_sub.o s_mp_ntt_small_is_prime.o s_mp_ntt_small_mulmod.o s_mp_ntt_small_powmod.o \
 s_mp_ntt_smooth_fwd.o s_mp_ntt_smooth_inv.o s_mp_ntt_smooth_length.o s_mp_ntt_smooth_length_table.o \
