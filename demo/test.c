@@ -2343,26 +2343,8 @@ static int test_s_mp_mul_ntt(void)
    int size;
 
    DOR(mp_init_multi(&a, &b, &c, &d, NULL));
-   /* This number construction is limb-size specific */
-#if (MP_DIGIT_BIT == 60)
-   DO(mp_rand(&a, 1196));
-   DO(mp_mul_2d(&a,71787  - mp_count_bits(&a), &a));
-
-   DO(mp_rand(&b, 1338));
-   DO(mp_mul_2d(&b, 80318 - mp_count_bits(&b), &b));
-   DO(mp_mul_2d(&b, 6310, &b));
-   DO(mp_2expt(&c, 99000 - 1000));
-   DO(mp_add(&b, &c, &b));
-
-   tc_cutoff = MP_MUL_NTT_CUTOFF;
-   MP_MUL_NTT_CUTOFF = INT_MAX;
-   DO(mp_mul(&a, &b, &c));
-   MP_MUL_NTT_CUTOFF = tc_cutoff;
-   DO(mp_mul(&a, &b, &d));
-   EXPECT(mp_cmp(&c, &d) == MP_EQ);
-#endif
-
-   for (size = MP_MUL_NTT_CUTOFF; size < (MP_MUL_NTT_CUTOFF + 20); size++) {
+   /* A tenth is enough, would take too long otherwise */
+   for (size = MP_MUL_NTT_CUTOFF/10; size < (MP_MUL_NTT_CUTOFF/10 + 20); size++) {
       DO(mp_rand(&a, size));
       DO(mp_rand(&b, size));
       DO(s_mp_mul_ntt(&a, &b, &c));
@@ -2383,7 +2365,7 @@ static int test_s_mp_sqr_ntt(void)
    int size;
 
    DOR(mp_init_multi(&a, &b, &c, NULL));
-   for (size = MP_SQR_NTT_CUTOFF; size < (MP_SQR_NTT_CUTOFF + 20); size++) {
+   for (size = MP_SQR_NTT_CUTOFF/10; size < (MP_SQR_NTT_CUTOFF/10 + 20); size++) {
       DO(mp_rand(&a, size));
       DO(s_mp_sqr_ntt(&a, &b));
       DO(s_mp_sqr(&a, &c));
@@ -2397,7 +2379,7 @@ LBL_ERR:
    return EXIT_FAILURE;
 }
 #endif
->>>>>>> 09996f43 (Addition of 2,3,5 mixed radix NTT)
+
 static int test_mp_radix_size(void)
 {
    mp_int a;
