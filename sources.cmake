@@ -32,6 +32,7 @@ mp_exch.c
 mp_expt_n.c
 mp_exptmod.c
 mp_exteuclid.c
+mp_fprintf.c
 mp_fread.c
 mp_from_sbin.c
 mp_from_ubin.c
@@ -127,6 +128,7 @@ mp_warray_free.c
 mp_xor.c
 mp_zero.c
 s_mp_add.c
+s_mp_clear_bit.c
 s_mp_compute_limb_checksum.c
 s_mp_copy_digs.c
 s_mp_ctz_d.c
@@ -138,6 +140,7 @@ s_mp_exptmod.c
 s_mp_exptmod_fast.c
 s_mp_fp_log.c
 s_mp_fp_log_d.c
+s_mp_fprint.c
 s_mp_get_bit.c
 s_mp_invmod.c
 s_mp_invmod_d.c
@@ -192,6 +195,7 @@ s_mp_ntt_sort_primes.c
 s_mp_ntt_sroots_free.c
 s_mp_ntt_sroots_init.c
 s_mp_ntt_to_mont.c
+s_mp_parse_printf_token.c
 s_mp_prime_is_divisible.c
 s_mp_prime_tab.c
 s_mp_radix_map.c
@@ -199,6 +203,10 @@ s_mp_radix_size_overestimate.c
 s_mp_rand_platform.c
 s_mp_rand_source.c
 s_mp_ro_digs.c
+s_mp_set_bit.c
+s_mp_sprint.c
+s_mp_sprint_mp_digit.c
+s_mp_sprint_mp_word.c
 s_mp_sqr.c
 s_mp_sqr_comba.c
 s_mp_sqr_karatsuba.c
