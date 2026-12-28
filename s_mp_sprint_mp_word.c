@@ -3,23 +3,33 @@
 /* LibTomMath, multiple-precision integer library -- Tom St Denis */
 /* SPDX-License-Identifier: Unlicense */
 
+/* TODO: maek file and put in tommath_private.h */
+static void s_reverse(char *s, size_t len)
+{
+   size_t ix = 0, iy = len - 1u;
+   while (ix < iy) {
+      MP_EXCH(char, s[ix], s[iy]);
+      ++ix;
+      --iy;
+   }
+}
 
-static int print_mp_word(mp_word n, int base, uint64_t k, FILE *out)
+/* Set paramter buf = NULL to just count */
+static int print_mp_word(mp_word n, int base, char *buf)
 {
    const char alphabet[] = "0123456789abcdef";
    /* Shouldn't that be ssize_t? */
    size_t string_length = 0;
    char *s, *sp;
-#ifdef USE_64_BIT
-   char str[21] = {0};
-   memset(str, 0, 20);
-#else
    char str[40] = {0};
-   memset(str, 0, 40);
-#endif
 
+if(buf == NULL) {
    s = str;
    sp = str;
+} else {
+   s = buf;
+   sp = buf;
+}
 
    if ((base < 2) || (base > 16)) {
       return -1;
@@ -32,10 +42,9 @@ static int print_mp_word(mp_word n, int base, uint64_t k, FILE *out)
       string_length++;
    }
 
-   string_reverse(s, string_length);
+   s_reverse(s, string_length);
    *sp = '\0';
-
-   return fprintf(out, "%s,%"PRIu64"\n", s, k);
+   return string_length;
 }
 
 
@@ -43,7 +52,7 @@ static int print_mp_word(mp_word n, int base, uint64_t k, FILE *out)
 int s_mp_sprint_mp_word(mp_word a, size_t maxlen, unsigned int flags, int radix, char **formatted)
 {
    char *buf, *cbuf;
-   mp_err err;
+   mp_err err = MP_OKAY;
    size_t size, written, mlen, extra = 0;
    int r = 0, i;
    bool prefix = false, forced_sign = false, space_sign = false, left_justify = false, zero_pad = false;
@@ -69,9 +78,7 @@ int s_mp_sprint_mp_word(mp_word a, size_t maxlen, unsigned int flags, int radix,
    }
 
    /* We need the exact value here. */
-   if ((err = mp_radix_size(a, radix, &size)) != MP_OKAY) {
-      return err;
-   }
+   size = print_mp_word(a, radix, NULL);
    if (maxlen > 0) {
       mlen = maxlen;
    } else {
@@ -100,12 +107,12 @@ int s_mp_sprint_mp_word(mp_word a, size_t maxlen, unsigned int flags, int radix,
          r++;
       }
    }
-   if (space_sign && !mp_isneg(a)) {
+   if (space_sign) {
       *buf = (char) ' ';
       buf++;
       r++;
    }
-   if (forced_sign && !mp_isneg(a)) {
+   if (forced_sign) {
       *buf = (char) '+';
       buf++;
       r++;
@@ -147,11 +154,8 @@ int s_mp_sprint_mp_word(mp_word a, size_t maxlen, unsigned int flags, int radix,
    }
    *buf = (char) '\0';
 
-/* TODO: seperate function or inline? */
-   if ((err = mp_to_radix(a, buf, size, &written, radix)) == MP_OKAY) {
-      *formatted = cbuf;
-   }
-
+   written = print_mp_word(a, radix, buf);
+   *formatted = cbuf;
    if (err != MP_OKAY) {
       return -1;
    } else {
@@ -162,14 +166,6 @@ int s_mp_sprint_mp_word(mp_word a, size_t maxlen, unsigned int flags, int radix,
       }
    }
    return r;
-
-
-
-
-
-
-
-
 }
 
 
