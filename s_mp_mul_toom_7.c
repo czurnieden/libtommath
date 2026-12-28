@@ -468,9 +468,9 @@ mp_err s_mp_mul_toom_7(const mp_int *a, const mp_int *b,  mp_int *c)
    if ((err = mp_div(&S7, &t2, &S7, NULL)) != MP_OKAY)                                                    goto LTM_ERR;
 #else
    /** S2 = S2 / 2891700; \\ 972 * 2975 */
-   if ((err = mp_div_d(&S2, 2891700, &S2, NULL)) != MP_OKAY)                                              goto LTM_ERR;
+   if ((err = mp_div_exact_d(&S2, 2891700, &S2)) != MP_OKAY)                                              goto LTM_ERR;
    /** S7 = S7 / 680400; \\175 * 3888 */
-   if ((err = mp_div_d(&S7, 680400, &S7, NULL)) != MP_OKAY)                                               goto LTM_ERR;
+   if ((err = mp_div_exact_d(&S7, 680400, &S7)) != MP_OKAY)                                               goto LTM_ERR;
 #endif
 
    /** t = S2 * 1890; */
@@ -478,13 +478,13 @@ mp_err s_mp_mul_toom_7(const mp_int *a, const mp_int *b,  mp_int *c)
    /** S3 = S3 - t; */
    if ((err = mp_sub(&S3, &t, &S3)) != MP_OKAY)                                                           goto LTM_ERR;
    /** S3 = S3 / 360; */
-   if ((err = mp_div_d(&S3, 360, &S3, NULL)) != MP_OKAY)                                                  goto LTM_ERR;
+   if ((err = mp_div_exact_d(&S3, 360, &S3)) != MP_OKAY)                                                  goto LTM_ERR;
    /** t = S7 * 900; */
    if ((err = mp_mul_d(&S7, 900, &t)) != MP_OKAY)                                                         goto LTM_ERR;
    /** S6 = S6 - t; */
    if ((err = mp_sub(&S6, &t, &S6)) != MP_OKAY)                                                           goto LTM_ERR;
    /** S6 = S6 / 144; */
-   if ((err = mp_div_d(&S6, 144, &S6, NULL)) != MP_OKAY)                                                  goto LTM_ERR;
+   if ((err = mp_div_exact_d(&S6, 144, &S6)) != MP_OKAY)                                                  goto LTM_ERR;
    /** S5 = S5 - S2; */
    if ((err = mp_sub(&S5, &S2, &S5)) != MP_OKAY)                                                          goto LTM_ERR;
    /** S5 = S5 - S3; */
@@ -575,14 +575,14 @@ mp_err s_mp_mul_toom_7(const mp_int *a, const mp_int *b,  mp_int *c)
    if ((err = mp_div(&S10, &t2, &S10, NULL)) != MP_OKAY)                                                  goto LTM_ERR;
 #else
    /** S10 = S10 / 771120; \\  595 * 1296*/
-   if ((err = mp_div_d(&S10, 771120, &S10, NULL)) != MP_OKAY)                                             goto LTM_ERR;
+   if ((err = mp_div_exact_d(&S10, 771120, &S10)) != MP_OKAY)                                             goto LTM_ERR;
 #endif
    /** t = S10 * 1020; */
    if ((err = mp_mul_d(&S10, 1020, &t)) != MP_OKAY)                                                       goto LTM_ERR;
    /** S8 = S8 - t; */
    if ((err = mp_sub(&S8, &t, &S8)) != MP_OKAY)                                                           goto LTM_ERR;
    /** S8 = S8 / 240; */
-   if ((err = mp_div_d(&S8, 240, &S8, NULL)) != MP_OKAY)                                                  goto LTM_ERR;
+   if ((err = mp_div_exact_d(&S8, 240, &S8)) != MP_OKAY)                                                  goto LTM_ERR;
 #ifdef MP_16BIT
    mp_set_u32(&t2, (uint32_t)16773120);
    if ((err = mp_mul(&S8, &t2, &t)) != MP_OKAY)                                                           goto LTM_ERR;
@@ -625,7 +625,7 @@ mp_err s_mp_mul_toom_7(const mp_int *a, const mp_int *b,  mp_int *c)
    if ((err = mp_div(&S12, &t2, &S12, NULL)) != MP_OKAY)                                                  goto LTM_ERR;
 #else
    /** S12 = S12 / 2168775; \\ 119 * 18225 */
-   if ((err = mp_div_d(&S12, 2168775, &S12, NULL)) != MP_OKAY)                                            goto LTM_ERR;
+   if ((err = mp_div_exact_d(&S12, 2168775, &S12)) != MP_OKAY)                                            goto LTM_ERR;
 #endif
 
 #ifdef MP_16BIT
@@ -642,7 +642,7 @@ mp_err s_mp_mul_toom_7(const mp_int *a, const mp_int *b,  mp_int *c)
    if ((err = mp_div(&S11, &t2, &S11, NULL)) != MP_OKAY)                                                  goto LTM_ERR;
 #else
    /** S11 = S11 / 3866940; \\ 341 * 11340 */
-   if ((err = mp_div_d(&S11, 3866940, &S11, NULL)) != MP_OKAY)                                            goto LTM_ERR;
+   if ((err = mp_div_exact_d(&S11, 3866940, &S11)) != MP_OKAY)                                            goto LTM_ERR;
 #endif
    /** t = S12 * 504; */
    if ((err = mp_mul_d(&S12, 504, &t)) != MP_OKAY)                                                        goto LTM_ERR;
@@ -653,7 +653,7 @@ mp_err s_mp_mul_toom_7(const mp_int *a, const mp_int *b,  mp_int *c)
    /** S9 = S9 - t; */
    if ((err = mp_sub(&S9, &t, &S9)) != MP_OKAY)                                                           goto LTM_ERR;
    /** S9 = S9 / 96; */
-   if ((err = mp_div_d(&S9, 96, &S9, NULL)) != MP_OKAY)                                                   goto LTM_ERR;
+   if ((err = mp_div_exact_d(&S9, 96, &S9)) != MP_OKAY)                                                   goto LTM_ERR;
    /** S2 = S2 - S11; */
    if ((err = mp_sub(&S2, &S11, &S2)) != MP_OKAY)                                                         goto LTM_ERR;
    /** S3 = S3 - S12; */

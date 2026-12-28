@@ -322,7 +322,7 @@ mp_err s_mp_mul_toom_5(const mp_int *a, const mp_int *b, mp_int *c)
    /** S3 = S3 + S5; */
    if ((err = mp_add(&S3, &S5, &S3)) != MP_OKAY)                                                          goto LTM_ERR;
    /** S8 = S8 / 180; */
-   if ((err = mp_div_d(&S8, (mp_digit)180, &S8, NULL)) != MP_OKAY)                                        goto LTM_ERR;
+   if ((err = mp_div_exact_d(&S8, (mp_digit)180, &S8)) != MP_OKAY)                                          goto LTM_ERR;
    /** \\S5 = S5 + (S7 * 378); */
    /** tmp = S7 * 378; */
    if ((err = mp_mul_d(&S7, (mp_digit)378, &tmp)) != MP_OKAY)                                             goto LTM_ERR;
@@ -334,11 +334,11 @@ mp_err s_mp_mul_toom_5(const mp_int *a, const mp_int *b, mp_int *c)
    if ((err = mp_sub(&S6, &S2, &S6)) != MP_OKAY)                                                          goto LTM_ERR;
    /** S5 = S5 / (-72); */
    sign = S5.sign;
-   if ((err = mp_div_d(&S5, 72, &S5, NULL)) != MP_OKAY)                                                   goto LTM_ERR;
+   if ((err = mp_div_exact_d(&S5, 72, &S5)) != MP_OKAY)                                                     goto LTM_ERR;
    S5.sign = (sign == MP_NEG)?MP_ZPOS: MP_NEG;
    /** S3 = S3 / (-360); */
    sign = S3.sign;
-   if ((err = mp_div_d(&S3, (mp_digit)360, &S3, NULL)) != MP_OKAY)                                        goto LTM_ERR;
+   if ((err = mp_div_exact_d(&S3, (mp_digit)360, &S3)) != MP_OKAY)                                          goto LTM_ERR;
    S3.sign = (sign == MP_NEG)?MP_ZPOS: MP_NEG;
    /** S2 = S2 - S8; */
    if ((err = mp_sub(&S2, &S8, &S2)) != MP_OKAY)                                                          goto LTM_ERR;
@@ -373,7 +373,7 @@ mp_err s_mp_mul_toom_5(const mp_int *a, const mp_int *b, mp_int *c)
    /** S2 = S2 + S4; */
    if ((err = mp_add(&S2, &S4, &S2)) != MP_OKAY)                                                          goto LTM_ERR;
    /** S2 = S2 / 11340; */
-   if ((err = mp_div_d(&S2, (mp_digit)11340, &S2, NULL)) != MP_OKAY)                                      goto LTM_ERR;
+   if ((err = mp_div_exact_d(&S2, (mp_digit)11340, &S2)) != MP_OKAY)                                        goto LTM_ERR;
    /** \\S4 = S4 + (S6 * 720); */
    /** tmp = S6 * 720; */
    if ((err = mp_mul_d(&S6, (mp_digit)720, &tmp)) != MP_OKAY)                                             goto LTM_ERR;
@@ -381,7 +381,7 @@ mp_err s_mp_mul_toom_5(const mp_int *a, const mp_int *b, mp_int *c)
    if ((err = mp_add(&S4, &tmp, &S4)) != MP_OKAY)                                                         goto LTM_ERR;
    /** S4 = S4 / (-2160); */
    sign = S4.sign;
-   if ((err = mp_div_d(&S4, (mp_digit)2160, &S4, NULL)) != MP_OKAY)                                       goto LTM_ERR;
+   if ((err = mp_div_exact_d(&S4, (mp_digit)2160, &S4)) != MP_OKAY)                                         goto LTM_ERR;
 
    S4.sign = (sign == MP_NEG)?MP_ZPOS: MP_NEG;
    /** S6 = S6 - S4; */

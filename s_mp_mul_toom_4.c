@@ -156,7 +156,7 @@ mp_err s_mp_mul_toom_4(const mp_int *a, const mp_int *b, mp_int *c)
    if ((err = mp_mul_2d(&S3, 3, &tmp1)) != MP_OKAY)                                                       goto LTM_ERR;
    if ((err = mp_sub(&S5, &tmp1, &S5)) != MP_OKAY)                                                        goto LTM_ERR;
    /** S5 = S5/24; */
-   if ((err = mp_div_d(&S5, 24, &S5, NULL)) != MP_OKAY)                                                   goto LTM_ERR;
+   if ((err = mp_div_exact_d(&S5, 24, &S5)) != MP_OKAY)                                                   goto LTM_ERR;
 
    /** S6 = S6 - S2; */
    if ((err = mp_sub(&S6, &S2, &S6)) != MP_OKAY)                                                          goto LTM_ERR;
@@ -164,7 +164,7 @@ mp_err s_mp_mul_toom_4(const mp_int *a, const mp_int *b, mp_int *c)
    if ((err = mp_mul_2d(&S4, 4, &tmp1)) != MP_OKAY)                                                       goto LTM_ERR;
    if ((err = mp_sub(&S2, &tmp1, &S2)) != MP_OKAY)                                                        goto LTM_ERR;
    /** S2 = S2/18; */
-   if ((err = mp_div_d(&S2, 18, &S2, NULL)) != MP_OKAY)                                                   goto LTM_ERR;
+   if ((err = mp_div_exact_d(&S2, 18, &S2)) != MP_OKAY)                                                   goto LTM_ERR;
    /** S3 = S3 - S5; */
    if ((err = mp_sub(&S3, &S5, &S3)) != MP_OKAY)                                                          goto LTM_ERR;
    /** S4 = S4 - S2; */
@@ -173,7 +173,7 @@ mp_err s_mp_mul_toom_4(const mp_int *a, const mp_int *b, mp_int *c)
    if ((err = mp_mul_d(&S2, 30, &tmp1)) != MP_OKAY)                                                       goto LTM_ERR;
    if ((err = mp_add(&S6, &tmp1, &S6)) != MP_OKAY)                                                        goto LTM_ERR;
    /** S6 = S6/60; */
-   if ((err = mp_div_d(&S6, 60, &S6, NULL)) != MP_OKAY)                                                   goto LTM_ERR;
+   if ((err = mp_div_exact_d(&S6, 60, &S6)) != MP_OKAY)                                                   goto LTM_ERR;
    /** S2 = S2 - S6; */
    if ((err = mp_sub(&S2, &S6, &S2)) != MP_OKAY)                                                          goto LTM_ERR;
    /** S = S7 + S6*B + S5*B^2 + S4*B^3 + S3*B^4 + S2*B^5 + S1*B^6; */
